@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>🌱Vitaminki_maryam🌱 – Katalog</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Sans:wght@300;400;500&family=Nunito:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -774,9 +774,433 @@
     cursor: pointer;
   }
   .map-confirm-btn:disabled { background: var(--muted); cursor: default; }
+
+  /* ─── App Launch Splash Screen (Jonli Tabiat) ──────────────────────────── */
+  body.vm-splash-lock { overflow: hidden; }
+
+  .vm-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(circle at 50% 44%, #fcfef9 0%, #f1f7ea 48%, #dcebd1 100%);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .vm-splash.vm-exit {
+    opacity: 0;
+    transform: scale(1.16);
+    pointer-events: none;
+  }
+
+  #vmBokehCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .vm-corner-leaf {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    filter: blur(0.2px);
+  }
+  .vm-corner-tl { top: -8px; left: -10px; width: clamp(105px, 30vw, 175px); transform-origin: top left; animation: vmLeafTL 0.85s cubic-bezier(0.34, 1.4, 0.64, 1) 0.45s forwards; }
+  .vm-corner-tr { top: -8px; right: -10px; width: clamp(105px, 30vw, 175px); transform-origin: top right; animation: vmLeafTR 0.85s cubic-bezier(0.34, 1.4, 0.64, 1) 0.50s forwards; }
+  .vm-corner-bl { bottom: -10px; left: -12px; width: clamp(120px, 34vw, 195px); transform-origin: bottom left; animation: vmLeafBL 0.85s cubic-bezier(0.34, 1.4, 0.64, 1) 0.52s forwards; }
+  .vm-corner-br { bottom: -10px; right: -12px; width: clamp(120px, 34vw, 195px); transform-origin: bottom right; animation: vmLeafBR 0.85s cubic-bezier(0.34, 1.4, 0.64, 1) 0.56s forwards; }
+
+  .vm-center-aura {
+    position: absolute;
+    width: clamp(220px, 65vw, 310px);
+    height: clamp(220px, 65vw, 310px);
+    top: 44%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.35);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 194, 66, 0.24) 0%, rgba(58, 140, 74, 0.08) 45%, transparent 72%);
+    opacity: 0;
+    pointer-events: none;
+    animation: vmAuraBloom 0.9s ease-out 0.42s forwards;
+  }
+
+  .vm-pulse-ring {
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    width: 116px;
+    height: 116px;
+    margin-left: -58px;
+    margin-top: -58px;
+    border-radius: 50%;
+    border: 2px solid rgba(72, 152, 62, 0.45);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .vm-pulse-ring-1 { animation: vmRingExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.44s forwards; }
+  .vm-pulse-ring-2 { animation: vmRingExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.56s forwards; }
+
+  .vm-logo-wrap {
+    position: relative;
+    z-index: 3;
+    width: min(360px, 90vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -16px;
+  }
+  .vm-logo-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 10px 22px rgba(37, 76, 39, 0.11));
+  }
+
+  .vm-seed-drop {
+    opacity: 0;
+    transform-origin: 180px 104px;
+    animation: vmSeedDrop 0.56s cubic-bezier(0.32, 0, 0.67, 0) 0.04s forwards;
+  }
+  .vm-heart-whole {
+    transform-origin: 180px 104px;
+    animation: vmHeartBloom 0.82s cubic-bezier(0.34, 1.58, 0.64, 1) 0.44s both;
+  }
+  .vm-cap-part {
+    opacity: 0;
+    animation: vmFadeIn 0.25s ease 0.44s forwards;
+  }
+  .vm-highlight-arc {
+    stroke-dasharray: 44;
+    stroke-dashoffset: 44;
+    opacity: 0;
+    animation: vmSheenArc 0.45s ease-out 0.92s forwards;
+  }
+  .vm-leaf-back {
+    transform-origin: 179px 141px;
+    opacity: 0;
+    animation: vmLeafBack 0.78s cubic-bezier(0.34, 1.65, 0.64, 1) 0.72s forwards;
+  }
+  .vm-leaf-front {
+    transform-origin: 178px 142px;
+    opacity: 0;
+    animation: vmLeafFront 0.78s cubic-bezier(0.34, 1.65, 0.64, 1) 0.84s forwards;
+  }
+  .vm-ekg-line {
+    stroke-dasharray: 540;
+    stroke-dashoffset: 540;
+    opacity: 0;
+    animation: vmEkgDraw 0.75s ease-out 0.78s forwards;
+  }
+  .vm-spark {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .vm-spark-1 { animation: vmSparkPop 0.90s ease-out 0.52s forwards; }
+  .vm-spark-2 { animation: vmSparkPop 0.95s ease-out 0.60s forwards; }
+  .vm-spark-3 { animation: vmSparkPop 0.90s ease-out 0.66s forwards; }
+  .vm-spark-4 { animation: vmSparkPop 1.00s ease-out 0.74s forwards; }
+
+  .vm-brand-word {
+    margin-top: -6px;
+    font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'DM Sans', system-ui, sans-serif;
+    font-size: clamp(26px, 7.6vw, 35px);
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: #245b4d;
+    display: inline-flex;
+    align-items: baseline;
+    line-height: 1.1;
+    position: relative;
+    z-index: 4;
+  }
+  .vm-brand-word .vm-ch {
+    display: inline-block;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: vmLetterBounce 0.55s cubic-bezier(0.34, 1.65, 0.64, 1) var(--d) forwards;
+  }
+  .vm-brand-word .vm-ch-under { color: #3a8c4a; }
+
+  .vm-tagline {
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #547d5a;
+    opacity: 0;
+    transform: translateY(8px);
+    z-index: 4;
+    animation: vmFadeUp 0.5s ease-out 1.6s forwards;
+  }
+
+  .vm-load-track {
+    position: absolute;
+    bottom: max(26px, env(safe-area-inset-bottom, 26px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: 124px;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(37, 76, 39, 0.12);
+    overflow: hidden;
+    opacity: 0;
+    z-index: 4;
+    animation: vmFadeIn 0.25s ease 0.45s forwards;
+  }
+  .vm-load-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #254c27, #7cc242);
+    animation: vmLoadProgress 2.05s cubic-bezier(0.34, 1.1, 0.64, 1) 0.45s forwards;
+  }
+
+  @keyframes vmLeafTL {
+    from { opacity: 0; transform: translate(-22px, -22px) rotate(-14deg) scale(0.85); }
+    to   { opacity: 0.78; transform: translate(0, 0) rotate(0deg) scale(1); }
+  }
+  @keyframes vmLeafTR {
+    from { opacity: 0; transform: translate(22px, -22px) rotate(14deg) scale(0.85); }
+    to   { opacity: 0.78; transform: translate(0, 0) rotate(0deg) scale(1); }
+  }
+  @keyframes vmLeafBL {
+    from { opacity: 0; transform: translate(-24px, 24px) rotate(10deg) scale(0.88); }
+    to   { opacity: 0.72; transform: translate(0, 0) rotate(0deg) scale(1); }
+  }
+  @keyframes vmLeafBR {
+    from { opacity: 0; transform: translate(24px, 24px) rotate(-10deg) scale(0.88); }
+    to   { opacity: 0.72; transform: translate(0, 0) rotate(0deg) scale(1); }
+  }
+  @keyframes vmAuraBloom {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  }
+  @keyframes vmRingExpand {
+    0%   { opacity: 0.75; transform: scale(0.65); }
+    100% { opacity: 0; transform: scale(2.4); }
+  }
+  @keyframes vmSeedDrop {
+    0%   { opacity: 0; transform: translateY(-76px) scale(0.65, 1.3); }
+    20%  { opacity: 1; }
+    78%  { opacity: 1; transform: translateY(4px) scale(1.25, 0.72); }
+    100% { opacity: 0; transform: translateY(0px) scale(1.8); }
+  }
+  @keyframes vmHeartBloom {
+    0%   { opacity: 0; transform: scale(0.18) rotate(-14deg); }
+    65%  { opacity: 1; transform: scale(1.06) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  @keyframes vmFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes vmSheenArc {
+    0%   { opacity: 0; stroke-dashoffset: 44; }
+    25%  { opacity: 0.95; }
+    100% { opacity: 0.92; stroke-dashoffset: 0; }
+  }
+  @keyframes vmLeafBack {
+    0%   { opacity: 0; transform: scale(0.05) rotate(-32deg); }
+    60%  { opacity: 1; transform: scale(1.08) rotate(5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  @keyframes vmLeafFront {
+    0%   { opacity: 0; transform: scale(0.05) rotate(32deg); }
+    60%  { opacity: 1; transform: scale(1.08) rotate(-5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  @keyframes vmEkgDraw {
+    0%   { opacity: 0.9; stroke-dashoffset: 540; }
+    100% { opacity: 0.55; stroke-dashoffset: 0; }
+  }
+  @keyframes vmSparkPop {
+    0%   { opacity: 0; transform: translate(0, 6px) scale(0.2) rotate(0deg); }
+    35%  { opacity: 1; transform: translate(var(--sx), var(--sy)) scale(1.15) rotate(35deg); }
+    100% { opacity: 0; transform: translate(calc(var(--sx) * 1.45), calc(var(--sy) * 1.55)) scale(0.4) rotate(85deg); }
+  }
+  @keyframes vmLetterBounce {
+    0%   { opacity: 0; transform: translateY(18px) scale(0.6) rotate(-5deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  }
+  @keyframes vmFadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 0.88; transform: translateY(0); }
+  }
+  @keyframes vmLoadProgress {
+    from { width: 0%; }
+    to   { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vm-splash *, .vm-splash *::before, .vm-splash *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.25s !important;
+    }
+    .vm-seed-drop, .vm-spark, .vm-pulse-ring { display: none !important; }
+    .vm-cap-part, .vm-leaf-back, .vm-leaf-front, .vm-brand-word .vm-ch, .vm-tagline { opacity: 1 !important; transform: none !important; }
+  }
 </style>
 </head>
-<body>
+<body class="vm-splash-lock">
+
+<!-- ─── App Launch Splash Screen (Jonli Tabiat) ─── -->
+<div id="vmSplash" class="vm-splash" role="status" aria-label="Vitaminki_Maryam yuklanmoqda">
+  <canvas id="vmBokehCanvas"></canvas>
+
+  <svg class="vm-corner-leaf vm-corner-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <path d="M-4 4 C26 10 52 24 68 50 C42 46 16 32 -4 4Z" fill="#78b06a" opacity="0.42"/>
+    <path d="M18 -6 C42 6 66 2 88 20 C62 28 38 22 18 -6Z" fill="#5e9a54" opacity="0.34"/>
+    <path d="M-6 36 C16 40 34 52 44 74 C22 72 6 58 -6 36Z" fill="#89be72" opacity="0.36"/>
+  </svg>
+  <svg class="vm-corner-leaf vm-corner-tr" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <path d="M124 4 C94 10 68 24 52 50 C78 46 104 32 124 4Z" fill="#78b06a" opacity="0.42"/>
+    <path d="M102 -6 C78 6 54 2 32 20 C58 28 82 22 102 -6Z" fill="#5e9a54" opacity="0.34"/>
+    <path d="M126 36 C104 40 86 52 76 74 C98 72 114 58 126 36Z" fill="#89be72" opacity="0.36"/>
+  </svg>
+  <svg class="vm-corner-leaf vm-corner-bl" viewBox="0 0 140 110" fill="none" aria-hidden="true">
+    <path d="M-8 112 C6 76 28 54 58 46 C48 76 26 98 -8 112Z" fill="#5b9652" opacity="0.45"/>
+    <path d="M24 114 C40 82 64 68 94 72 C74 96 52 108 24 114Z" fill="#79b366" opacity="0.38"/>
+    <path d="M-6 78 C14 56 36 48 54 58 C34 74 14 82 -6 78Z" fill="#8dc276" opacity="0.34"/>
+  </svg>
+  <svg class="vm-corner-leaf vm-corner-br" viewBox="0 0 140 110" fill="none" aria-hidden="true">
+    <path d="M148 112 C134 76 112 54 82 46 C92 76 114 98 148 112Z" fill="#5b9652" opacity="0.45"/>
+    <path d="M116 114 C100 82 76 68 46 72 C66 96 88 108 116 114Z" fill="#79b366" opacity="0.38"/>
+    <path d="M146 78 C126 56 104 48 86 58 C106 74 126 82 146 78Z" fill="#8dc276" opacity="0.34"/>
+  </svg>
+
+  <div class="vm-center-aura"></div>
+  <div class="vm-pulse-ring vm-pulse-ring-1"></div>
+  <div class="vm-pulse-ring vm-pulse-ring-2"></div>
+
+  <div class="vm-logo-wrap">
+    <svg class="vm-logo-svg" viewBox="0 0 360 176" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vitaminki_Maryam">
+      <defs>
+        <clipPath id="vmRightPillClip">
+          <rect x="-35" y="-85" width="70" height="120" rx="35" ry="35"/>
+        </clipPath>
+        <clipPath id="vmHollowInnerClip">
+          <path d="M -31.5 -18 L 31.5 -18 L 31.5 0 A 31.5 31.5 0 0 1 -31.5 0 Z"/>
+        </clipPath>
+        <linearGradient id="vmEkgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#8bb387" stop-opacity="0"/>
+          <stop offset="18%" stop-color="#5d8e5c" stop-opacity="0.72"/>
+          <stop offset="50%" stop-color="#3a8c4a" stop-opacity="0.95"/>
+          <stop offset="82%" stop-color="#5d8e5c" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#8bb387" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="vmCapDarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2e5d2f"/>
+          <stop offset="100%" stop-color="#1f4121"/>
+        </linearGradient>
+        <linearGradient id="vmLeafBright" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#96dc52"/>
+          <stop offset="100%" stop-color="#69b534"/>
+        </linearGradient>
+        <linearGradient id="vmLeafDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#76be3c"/>
+          <stop offset="100%" stop-color="#4e9428"/>
+        </linearGradient>
+      </defs>
+
+      <path class="vm-ekg-line"
+        d="M 10 120 L 66 120 L 72 110 L 78 128 L 85 95 L 92 134 L 98 115 L 104 120 L 256 120 L 262 114 L 268 131 L 275 94 L 282 133 L 288 112 L 294 120 L 350 120"
+        stroke="url(#vmEkgGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <g class="vm-seed-drop">
+        <path d="M180 90 C188 100 190 109 180 115 C170 109 172 100 180 90Z" fill="#6ab536"/>
+        <path d="M177 101 C176 105 177 108 179 110" stroke="#e8f7d9" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <g class="vm-heart-whole">
+        <g class="vm-cap-part">
+          <g transform="translate(180, 114) rotate(-45)">
+            <rect x="-35" y="-85" width="70" height="120" rx="35" ry="35" fill="url(#vmCapDarkGrad)"/>
+            <path class="vm-highlight-arc"
+              d="M -7 -75.5 A 26.5 26.5 0 0 1 22.8 -63.2"
+              stroke="#f7fbf2" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+          </g>
+        </g>
+
+        <g class="vm-cap-part">
+          <g transform="translate(180, 114) rotate(45)">
+            <rect x="-35" y="-85" width="70" height="120" rx="35" ry="35"
+              fill="#f7fbf2" stroke="#f7fbf2" stroke-width="10"/>
+            <g clip-path="url(#vmRightPillClip)">
+              <rect x="-36" y="-86" width="72" height="122" fill="#f7fbf2"/>
+              <rect x="-36" y="-86" width="72" height="68" fill="url(#vmCapDarkGrad)"/>
+            </g>
+            <rect x="-31.5" y="-81.5" width="63" height="113" rx="31.5" ry="31.5"
+              fill="none" stroke="#254c27" stroke-width="7"/>
+            <path class="vm-highlight-arc"
+              d="M -22.8 -63.2 A 26.5 26.5 0 0 1 7 -75.5"
+              stroke="#f7fbf2" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+          </g>
+        </g>
+
+        <g transform="translate(180, 114) rotate(45)" clip-path="url(#vmHollowInnerClip)">
+          <g transform="rotate(-45) translate(-180, -114)">
+            <g class="vm-leaf-back">
+              <path d="M 180 144 C 166 132 167 109 183 96 C 199 109 198 133 180 144 Z"
+                fill="url(#vmLeafBright)" stroke="#254c27" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M 183 98 C 196 110 195 131 180 142 C 181 126 182 111 183 98 Z"
+                fill="url(#vmLeafDeep)"/>
+              <path d="M 180 142 C 180 128 181 115 183 103"
+                stroke="#254c27" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            </g>
+            <g class="vm-leaf-front">
+              <path d="M 181 144 C 161 142 151 126 156 109 C 173 111 184 124 181 144 Z"
+                fill="url(#vmLeafBright)" stroke="#254c27" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M 157 111 C 154 126 163 139 180 142 C 172 131 165 120 157 111 Z"
+                fill="url(#vmLeafDeep)"/>
+              <path d="M 179 142 C 172 133 165 124 160 116"
+                stroke="#254c27" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+            </g>
+          </g>
+        </g>
+
+        <g class="vm-cap-part">
+          <g transform="translate(180, 114) rotate(45)">
+            <rect x="-31.5" y="-81.5" width="63" height="113" rx="31.5" ry="31.5"
+              fill="none" stroke="#254c27" stroke-width="7"/>
+          </g>
+        </g>
+
+        <g class="vm-spark vm-spark-1" style="--sx:-26px; --sy:-22px;">
+          <path d="M138 66 L140 60 L142 66 L148 68 L142 70 L140 76 L138 70 L132 68 Z" fill="#82c844"/>
+        </g>
+        <g class="vm-spark vm-spark-2" style="--sx:28px; --sy:-20px;">
+          <path d="M220 62 L222 57 L224 62 L229 64 L224 66 L222 71 L220 66 L215 64 Z" fill="#f4b942"/>
+        </g>
+        <g class="vm-spark vm-spark-3" style="--sx:-18px; --sy:-28px;">
+          <circle cx="164" cy="52" r="3.4" fill="#6ab536"/>
+        </g>
+        <g class="vm-spark vm-spark-4" style="--sx:20px; --sy:-26px;">
+          <circle cx="204" cy="48" r="2.8" fill="#82c844"/>
+        </g>
+      </g>
+    </svg>
+
+    <div id="vmBrandWord" class="vm-brand-word" aria-label="Vitaminki_Maryam"></div>
+    <div class="vm-tagline">Tabiiy salomatlik katalogi</div>
+  </div>
+
+  <div class="vm-load-track">
+    <div class="vm-load-fill"></div>
+  </div>
+</div>
 
 <div class="header">
   <div class="header-top">
@@ -1807,6 +2231,103 @@ document.addEventListener('keydown', function(e) {
 });
 
 renderProducts();
+
+// ─── App Launch Splash Screen Controller (Jonli Tabiat) ──────────────────────
+(function initAppSplash() {
+  var splash = document.getElementById('vmSplash');
+  var wordEl = document.getElementById('vmBrandWord');
+  var canvas = document.getElementById('vmBokehCanvas');
+  if (!splash) return;
+
+  var brandText = 'Vitaminki_Maryam';
+  if (wordEl) {
+    wordEl.innerHTML = '';
+    for (var i = 0; i < brandText.length; i++) {
+      var ch = brandText.charAt(i);
+      var span = document.createElement('span');
+      span.className = 'vm-ch' + (ch === '_' ? ' vm-ch-under' : '');
+      span.textContent = ch;
+      span.style.setProperty('--d', (1.08 + i * 0.032).toFixed(3) + 's');
+      wordEl.appendChild(span);
+    }
+  }
+
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rafId = null;
+  var closed = false;
+  var resizeHandler = null;
+
+  if (canvas && !reducedMotion) {
+    var ctx = canvas.getContext('2d');
+    var particles = [];
+    function setupBokeh() {
+      var w = window.innerWidth || 390;
+      var h = window.innerHeight || 844;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      particles = [];
+      for (var j = 0; j < 26; j++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 5 + Math.random() * 16,
+          vy: -(0.22 + Math.random() * 0.45),
+          vx: (Math.random() - 0.5) * 0.28,
+          alpha: 0.11 + Math.random() * 0.22,
+          hue: Math.random() > 0.3 ? '255,255,255' : '152,214,108',
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    function tickBokeh(ts) {
+      if (closed) return;
+      var w = window.innerWidth || 390;
+      var h = window.innerHeight || 844;
+      ctx.clearRect(0, 0, w, h);
+      for (var k = 0; k < particles.length; k++) {
+        var p = particles[k];
+        p.y += p.vy;
+        p.x += p.vx + Math.sin((ts || 0) * 0.001 + p.phase) * 0.15;
+        if (p.y < -p.r * 2) { p.y = h + p.r * 2; p.x = Math.random() * w; }
+        var pulse = 0.78 + 0.22 * Math.sin((ts || 0) * 0.002 + p.phase);
+        var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        grad.addColorStop(0, 'rgba(' + p.hue + ',' + (p.alpha * pulse).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(' + p.hue + ',0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(tickBokeh);
+    }
+    setupBokeh();
+    resizeHandler = setupBokeh;
+    window.addEventListener('resize', resizeHandler);
+    rafId = requestAnimationFrame(tickBokeh);
+  }
+
+  function closeSplash() {
+    if (closed) return;
+    closed = true;
+    splash.classList.add('vm-exit');
+    document.body.classList.remove('vm-splash-lock');
+    if (resizeHandler) window.removeEventListener('resize', resizeHandler);
+    setTimeout(function() {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+    }, 760);
+  }
+
+  // Allow tap-to-skip after initial bloom (0.9s) for returning visitors
+  var startTs = Date.now();
+  splash.addEventListener('click', function() {
+    if (Date.now() - startTs > 900) closeSplash();
+  });
+
+  setTimeout(closeSplash, reducedMotion ? 900 : 2650);
+})();
 </script>
 </body>
 </html>
